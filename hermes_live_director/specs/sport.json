@@ -1,0 +1,384 @@
+{
+  "id": "sport",
+  "name": "Sport",
+  "description": "Pre-Match, Live (camera + scoreboard bar), Break and Full Time scenes. Scoreboard texts are shared, so one update changes every scene.",
+  "collection": "Hermes Live Director - Sport",
+  "start_scene": "Pre-Match",
+  "transition": {
+    "name": "Fade",
+    "duration_ms": 250
+  },
+  "variables": {
+    "home": "Home",
+    "away": "Away",
+    "event": "",
+    "period": "1",
+    "break_text": "Break",
+    "final_text": "Full time",
+    "background": "#0B0B0F",
+    "bar": "#E6101014",
+    "accent": "#FFFFFF",
+    "home_logo": "",
+    "sponsor_image": ""
+  },
+  "sources": {
+    "Background": {
+      "role": "color",
+      "color": "{background}"
+    },
+    "Score Bar": {
+      "role": "color",
+      "color": "{bar}"
+    },
+    "Accent Line": {
+      "role": "color",
+      "color": "{accent}"
+    },
+    "Matchup": {
+      "role": "text",
+      "text": "{home}  vs  {away}",
+      "size": 120
+    },
+    "Event Title": {
+      "role": "text",
+      "text": "{event}",
+      "size": 56,
+      "color": "#D4D4D8"
+    },
+    "Home Name": {
+      "role": "text",
+      "text": "{home}",
+      "size": 64
+    },
+    "Home Score": {
+      "role": "text",
+      "text": "0",
+      "size": 80
+    },
+    "Period": {
+      "role": "text",
+      "text": "{period}",
+      "size": 48,
+      "color": "#D4D4D8"
+    },
+    "Away Score": {
+      "role": "text",
+      "text": "0",
+      "size": 80
+    },
+    "Away Name": {
+      "role": "text",
+      "text": "{away}",
+      "size": 64
+    },
+    "Break Text": {
+      "role": "text",
+      "text": "{break_text}",
+      "size": 120
+    },
+    "Final Label": {
+      "role": "text",
+      "text": "{final_text}",
+      "size": 72,
+      "color": "#D4D4D8"
+    },
+    "Camera": {
+      "role": "camera"
+    },
+    "Home Logo": {
+      "role": "image",
+      "file": "{home_logo}",
+      "requires": "home_logo"
+    },
+    "Sponsor": {
+      "role": "image",
+      "file": "{sponsor_image}",
+      "requires": "sponsor_image"
+    }
+  },
+  "scenes": {
+    "Pre-Match": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Home Logo",
+        "at": [
+          0.42,
+          0.08,
+          0.16,
+          0.22
+        ]
+      },
+      {
+        "source": "Matchup",
+        "at": [
+          0.08,
+          0.36,
+          0.84,
+          0.18
+        ]
+      },
+      {
+        "source": "Accent Line",
+        "at": [
+          0.35,
+          0.57,
+          0.3,
+          0.006
+        ]
+      },
+      {
+        "source": "Event Title",
+        "at": [
+          0.15,
+          0.61,
+          0.7,
+          0.08
+        ]
+      },
+      {
+        "source": "Sponsor",
+        "at": [
+          0.4,
+          0.78,
+          0.2,
+          0.14
+        ]
+      }
+    ],
+    "Live": [
+      {
+        "source": "Camera"
+      },
+      {
+        "source": "Score Bar",
+        "at": [
+          0.14,
+          0.855,
+          0.72,
+          0.11
+        ]
+      },
+      {
+        "source": "Home Name",
+        "at": [
+          0.155,
+          0.875,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "source": "Home Score",
+        "at": [
+          0.375,
+          0.865,
+          0.07,
+          0.09
+        ]
+      },
+      {
+        "source": "Period",
+        "at": [
+          0.455,
+          0.88,
+          0.09,
+          0.06
+        ]
+      },
+      {
+        "source": "Away Score",
+        "at": [
+          0.555,
+          0.865,
+          0.07,
+          0.09
+        ]
+      },
+      {
+        "source": "Away Name",
+        "at": [
+          0.635,
+          0.875,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "source": "Home Logo",
+        "at": [
+          0.02,
+          0.03,
+          0.09,
+          0.14
+        ],
+        "movable": true
+      },
+      {
+        "source": "Sponsor",
+        "at": [
+          0.84,
+          0.03,
+          0.14,
+          0.1
+        ],
+        "movable": true
+      }
+    ],
+    "Break": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Break Text",
+        "at": [
+          0.1,
+          0.28,
+          0.8,
+          0.18
+        ]
+      },
+      {
+        "source": "Score Bar",
+        "at": [
+          0.14,
+          0.55,
+          0.72,
+          0.11
+        ]
+      },
+      {
+        "source": "Home Name",
+        "at": [
+          0.155,
+          0.57,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "source": "Home Score",
+        "at": [
+          0.375,
+          0.56,
+          0.07,
+          0.09
+        ]
+      },
+      {
+        "source": "Period",
+        "at": [
+          0.455,
+          0.575,
+          0.09,
+          0.06
+        ]
+      },
+      {
+        "source": "Away Score",
+        "at": [
+          0.555,
+          0.56,
+          0.07,
+          0.09
+        ]
+      },
+      {
+        "source": "Away Name",
+        "at": [
+          0.635,
+          0.57,
+          0.21,
+          0.07
+        ]
+      },
+      {
+        "source": "Sponsor",
+        "at": [
+          0.4,
+          0.78,
+          0.2,
+          0.14
+        ]
+      }
+    ],
+    "Full Time": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Final Label",
+        "at": [
+          0.3,
+          0.22,
+          0.4,
+          0.1
+        ]
+      },
+      {
+        "source": "Score Bar",
+        "at": [
+          0.14,
+          0.42,
+          0.72,
+          0.14
+        ]
+      },
+      {
+        "source": "Home Name",
+        "at": [
+          0.155,
+          0.45,
+          0.21,
+          0.08
+        ]
+      },
+      {
+        "source": "Home Score",
+        "at": [
+          0.375,
+          0.435,
+          0.07,
+          0.11
+        ]
+      },
+      {
+        "source": "Away Score",
+        "at": [
+          0.555,
+          0.435,
+          0.07,
+          0.11
+        ]
+      },
+      {
+        "source": "Away Name",
+        "at": [
+          0.635,
+          0.45,
+          0.21,
+          0.08
+        ]
+      },
+      {
+        "source": "Event Title",
+        "at": [
+          0.15,
+          0.62,
+          0.7,
+          0.07
+        ]
+      },
+      {
+        "source": "Sponsor",
+        "at": [
+          0.4,
+          0.76,
+          0.2,
+          0.14
+        ]
+      }
+    ]
+  }
+}

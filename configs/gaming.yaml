@@ -1,0 +1,29 @@
+# Gaming profile overrides.
+# OBS defaults ship only 'Desktop Audio' + 'Mic/Aux', so until the user
+# adds dedicated sources we map every mic role to Mic/Aux and every desktop
+# role to Desktop Audio.  Rename these to taste — the command surface stays
+# the same (mute_mic, mute_desktop, ...).
+profile: gaming
+name: Gaming
+description: >-
+  Solo gameplay stream.  Scenes: Starting Soon, Live, BRB, Intermission,
+  Replay, Fullscreen, Ending.
+scene_order:
+  - Gaming Starting Soon
+  - Gaming Live
+  - Gaming BRB
+  - Gaming Intermission
+  - Gaming Replay
+  - Gaming Fullscreen
+  - Gaming Ending
+audio:
+  microphone:    Mic/Aux
+  desktop_audio: Desktop Audio
+  game_audio:    Desktop Audio
+  alert_audio:   Desktop Audio
+status_fields:
+  - active_scene
+  - stream
+  - recording
+  - replay_buffer
+  - microphone_muted

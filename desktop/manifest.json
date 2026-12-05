@@ -1,0 +1,13 @@
+{
+  "name": "hermes-live-director-desktop",
+  "version": "0.1.0",
+  "description": "Status strip for Hermes Live Director — active profile, live scene, stream state.",
+  "capabilities": {
+    "panel": "status-strip"
+  },
+  "entry": "plugin.js",
+  "polls": {
+    "tool": "live_status",
+    "intervalMs": 3000
+  }
+}

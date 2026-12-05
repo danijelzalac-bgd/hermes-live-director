@@ -1,0 +1,81 @@
+{
+  "id": "podcast",
+  "name": "Podcast",
+  "description": "Starting Soon, Host Only, Host and Guest, Two Guests, Full Layout, Break and Outro. Two camera slots that can be repositioned, plus an optional music track.",
+  "collection": "Hermes Live Director - Podcast",
+  "start_scene": "Starting Soon",
+  "transition": {"name": "Fade", "duration_ms": 300},
+  "variables": {
+    "show_title": "Podcast",
+    "episode_title": "Episode 1",
+    "starting_text": "Starting soon",
+    "break_text": "Short break",
+    "outro_text": "Thanks for listening",
+    "background": "#111827",
+    "accent": "#10B981",
+    "host_name": "Host",
+    "guest_name": "Guest"
+  },
+  "sources": {
+    "Background":    {"role": "color", "color": "{background}"},
+    "Accent Line":   {"role": "color", "color": "{accent}"},
+    "Show Title":    {"role": "text",  "text": "{show_title}",    "size": 128},
+    "Episode Title": {"role": "text",  "text": "{episode_title}", "size": 64, "color": "#CBD5E1"},
+    "Starting Text": {"role": "text",  "text": "{starting_text}", "size": 120},
+    "Break Text":    {"role": "text",  "text": "{break_text}",    "size": 120},
+    "Outro Text":    {"role": "text",  "text": "{outro_text}",    "size": 112},
+    "Host Label":    {"role": "text",  "text": "{host_name}",     "size": 52, "color": "#D4D4D8"},
+    "Guest Label":   {"role": "text",  "text": "{guest_name}",    "size": 52, "color": "#D4D4D8"},
+    "Host Camera":   {"role": "camera"},
+    "Guest Camera":  {"role": "camera"}
+  },
+  "scenes": {
+    "Starting Soon": [
+      {"source": "Background"},
+      {"source": "Show Title",    "at": [0.1,  0.3,  0.8, 0.2]},
+      {"source": "Accent Line",   "at": [0.35, 0.53, 0.3, 0.008]},
+      {"source": "Starting Text", "at": [0.15, 0.58, 0.7, 0.15]},
+      {"source": "Episode Title", "at": [0.15, 0.78, 0.7, 0.08]}
+    ],
+    "Host Only": [
+      {"source": "Background"},
+      {"source": "Host Camera",  "at": [0.1, 0.1,  0.8,  0.72], "movable": true},
+      {"source": "Host Label",   "at": [0.1, 0.84, 0.8,  0.08]}
+    ],
+    "Host and Guest": [
+      {"source": "Background"},
+      {"source": "Host Camera",  "at": [0.05, 0.1,  0.42, 0.65], "movable": true},
+      {"source": "Guest Camera", "at": [0.53, 0.1,  0.42, 0.65], "movable": true},
+      {"source": "Host Label",   "at": [0.05, 0.77, 0.42, 0.08]},
+      {"source": "Guest Label",  "at": [0.53, 0.77, 0.42, 0.08]},
+      {"source": "Episode Title","at": [0.05, 0.88, 0.9,  0.08]}
+    ],
+    "Two Guests": [
+      {"source": "Background"},
+      {"source": "Host Camera",  "at": [0.03, 0.08, 0.31, 0.5], "movable": true},
+      {"source": "Guest Camera", "at": [0.36, 0.08, 0.31, 0.5], "movable": true},
+      {"source": "Host Label",   "at": [0.03, 0.6,  0.31, 0.06]},
+      {"source": "Guest Label",  "at": [0.36, 0.6,  0.31, 0.06]},
+      {"source": "Show Title",   "at": [0.69, 0.3,  0.28, 0.4]}
+    ],
+    "Full Layout": [
+      {"source": "Background"},
+      {"source": "Host Camera",  "at": [0.02, 0.05, 0.47, 0.55], "movable": true},
+      {"source": "Guest Camera", "at": [0.51, 0.05, 0.47, 0.55], "movable": true},
+      {"source": "Episode Title","at": [0.05, 0.65, 0.9,  0.1]},
+      {"source": "Show Title",   "at": [0.05, 0.78, 0.9,  0.15]}
+    ],
+    "Break": [
+      {"source": "Background"},
+      {"source": "Break Text",   "at": [0.1,  0.35, 0.8, 0.2]},
+      {"source": "Accent Line",  "at": [0.35, 0.58, 0.3, 0.008]},
+      {"source": "Episode Title","at": [0.15, 0.62, 0.7, 0.08]}
+    ],
+    "Outro": [
+      {"source": "Background"},
+      {"source": "Outro Text",   "at": [0.1,  0.32, 0.8, 0.2]},
+      {"source": "Show Title",   "at": [0.1,  0.55, 0.8, 0.15]},
+      {"source": "Episode Title","at": [0.15, 0.73, 0.7, 0.08]}
+    ]
+  }
+}

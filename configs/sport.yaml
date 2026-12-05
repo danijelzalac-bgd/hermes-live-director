@@ -1,0 +1,30 @@
+profile: sport
+name: Sport
+description: >-
+  Live sports.  Scenes: Starting Soon, Live, Break, Replay, Full Time,
+  Sponsor Scene.  Replay buffer is primed when the stream starts.
+scene_order:
+  - Sport Starting Soon
+  - Sport Live
+  - Sport Break
+  - Replay
+  - Full Time
+  - Sponsor Scene
+audio:
+  commentator: Mic/Aux
+  crowd:       Desktop Audio
+status_fields:
+  - active_scene
+  - stream
+  - replay_buffer
+  - commentator_muted
+# Placeholders — not required for MVP demo.
+scoreboard:
+  home_name: ""
+  away_name: ""
+  home_score: "0"
+  away_score: "0"
+  period: ""
+sponsor_rotator:
+  images: []
+  seconds_per_image: 10

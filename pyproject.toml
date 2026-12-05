@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-live-director"
+version = "0.1.0"
+description = "Hermes plugin that drives OBS Studio with three curated production profiles."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Danijel" }]
+keywords = ["hermes", "obs", "streaming", "live", "director"]
+# Intentionally empty: the plugin uses only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pyyaml>=6.0",
+]
+
+[tool.setuptools]
+packages = ["hermes_live_director"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+filterwarnings = ["error"]

@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets — never commit these
+.env
+.env.local
+
+# Local OBS backups the script drops in Documents\HermesLiveDirectorBackups
+# never land in the repo, but guard against a stray paste.
+obs-backup-*
+*.obs-backup.zip
+
+# Build artefacts
+dist/
+build/
+*.egg-info/
+
+# Local plugin data (audit log, state.json) when the plugin is loaded directly
+plugin-data/
+_unpacked/
+hermes-stream-director-v*.zip
+hermes-live-director.zip

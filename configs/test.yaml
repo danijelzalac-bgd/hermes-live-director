@@ -1,0 +1,16 @@
+# Configuration for the isolated OBS test environment.
+# These values pair with scripts/create_test_obs_profile.ps1, which creates:
+#   profile:          "Hermes Live Director - TEST"
+#   scene collection: "Hermes Live Director - MVP TEST"
+profile: test
+obs_profile_name: Hermes Live Director - TEST
+scene_collection:   Hermes Live Director - MVP TEST
+websocket:
+  host: 127.0.0.1
+  port: 4455
+  # password is taken from OBS_WEBSOCKET_PASSWORD or Hermes secret store
+scenes:
+  - Test Starting Soon
+  - Test Live
+  - Test BRB
+  - Test Ending

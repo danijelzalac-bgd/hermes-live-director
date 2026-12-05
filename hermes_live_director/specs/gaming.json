@@ -1,0 +1,191 @@
+{
+  "id": "gaming",
+  "name": "Gaming",
+  "description": "Starting Soon, Gameplay, Gameplay + Facecam, BRB, Chatting and Ending scenes with a facecam you can move.",
+  "collection": "Hermes Live Director - Gaming",
+  "start_scene": "Starting Soon",
+  "transition": {
+    "name": "Fade",
+    "duration_ms": 300
+  },
+  "variables": {
+    "stream_title": "Live now",
+    "starting_text": "Starting soon",
+    "brb_text": "Be right back",
+    "ending_text": "Thanks for watching!",
+    "background": "#0F172A",
+    "accent": "#8B5CF6",
+    "chat_url": ""
+  },
+  "sources": {
+    "Background": {
+      "role": "color",
+      "color": "{background}"
+    },
+    "Accent Line": {
+      "role": "color",
+      "color": "{accent}"
+    },
+    "Headline": {
+      "role": "text",
+      "text": "{starting_text}",
+      "size": 128
+    },
+    "Stream Title": {
+      "role": "text",
+      "text": "{stream_title}",
+      "size": 72,
+      "color": "#CBD5E1"
+    },
+    "BRB Text": {
+      "role": "text",
+      "text": "{brb_text}",
+      "size": 128
+    },
+    "Ending Text": {
+      "role": "text",
+      "text": "{ending_text}",
+      "size": 112
+    },
+    "Game": {
+      "role": "game"
+    },
+    "Webcam": {
+      "role": "camera"
+    },
+    "Chat": {
+      "role": "browser",
+      "url": "{chat_url}",
+      "width": 420,
+      "height": 900,
+      "requires": "chat_url"
+    }
+  },
+  "scenes": {
+    "Starting Soon": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Headline",
+        "at": [
+          0.1,
+          0.32,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "source": "Accent Line",
+        "at": [
+          0.35,
+          0.55,
+          0.3,
+          0.008
+        ]
+      },
+      {
+        "source": "Stream Title",
+        "at": [
+          0.15,
+          0.6,
+          0.7,
+          0.1
+        ]
+      }
+    ],
+    "Gameplay": [
+      {
+        "source": "Game"
+      }
+    ],
+    "Gameplay + Facecam": [
+      {
+        "source": "Game"
+      },
+      {
+        "source": "Webcam",
+        "at": "top-right",
+        "movable": true
+      },
+      {
+        "source": "Chat",
+        "at": [
+          0.76,
+          0.32,
+          0.22,
+          0.62
+        ]
+      }
+    ],
+    "BRB": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "BRB Text",
+        "at": [
+          0.1,
+          0.38,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "source": "Accent Line",
+        "at": [
+          0.35,
+          0.61,
+          0.3,
+          0.008
+        ]
+      }
+    ],
+    "Chatting": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Webcam",
+        "at": [
+          0.03,
+          0.08,
+          0.66,
+          0.84
+        ]
+      },
+      {
+        "source": "Chat",
+        "at": [
+          0.72,
+          0.08,
+          0.25,
+          0.84
+        ]
+      }
+    ],
+    "Ending": [
+      {
+        "source": "Background"
+      },
+      {
+        "source": "Ending Text",
+        "at": [
+          0.1,
+          0.36,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "source": "Stream Title",
+        "at": [
+          0.15,
+          0.6,
+          0.7,
+          0.1
+        ]
+      }
+    ]
+  }
+}

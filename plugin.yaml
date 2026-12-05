@@ -1,0 +1,125 @@
+name: hermes-live-director
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: >-
+  Hermes Live Director — talk-to-your-stream control for OBS Studio with three
+  curated production profiles (Gaming, Podcast, Sport).  Every mutating action
+  has a dry-run; going live is human-confirmed; secrets never reach the model
+  or the audit log.
+author: Danijel
+license: MIT
+tags: [obs, streaming, live, video, gaming, podcast, sport, director]
+
+# -- tools (what the agent can call) -----------------------------------------
+# Low-level OBS tools (reused from Stream Director core) plus the Live Director
+# high-level profile commands (start_gaming_stream, go_live, go_brb, ...).
+provides_tools:
+  - live_status
+  - live_connect
+  - live_list_scenes
+  - live_switch_scene
+  - live_audio
+  - live_record
+  - live_replay
+  - live_stream_start
+  - live_stream_stop
+  - live_dry_run
+  - live_audit
+  - live_profile
+  - live_build
+  - live_template_import
+  - live_template_analyze
+  - live_template_customize
+  - live_template_preview
+  - live_template_apply
+  - live_template_restore
+  - live_asset_fetch
+  - live_asset_inspect
+  - live_asset_install
+  - live_asset_list
+  - live_source_resize
+  - live_source_move
+  - live_source_filter
+  - live_audio_volume
+  - live_say
+  # Gaming profile high-level commands
+  - live_gaming_start_stream
+  - live_gaming_go_live
+  - live_gaming_go_brb
+  - live_gaming_go_intermission
+  - live_gaming_save_replay
+  - live_gaming_mute_mic
+  - live_gaming_unmute_mic
+  - live_gaming_mute_desktop
+  - live_gaming_unmute_desktop
+  - live_gaming_end_stream
+  # Podcast profile high-level commands
+  - live_podcast_start
+  - live_podcast_show_host
+  - live_podcast_show_guest
+  - live_podcast_show_two_guests
+  - live_podcast_mute_host
+  - live_podcast_mute_guest
+  - live_podcast_music_on
+  - live_podcast_music_off
+  - live_podcast_end
+  # Sport profile high-level commands
+  - live_sport_start_stream
+  - live_sport_go_live
+  - live_sport_break_scene
+  - live_sport_save_replay
+  - live_sport_show_sponsor
+  - live_sport_return_to_live
+  - live_sport_full_time
+  - live_sport_mute_commentator
+  - live_sport_unmute_commentator
+  - live_sport_end_stream
+
+# -- capabilities (Hermes expects a flat list of sensitive-door strings) -----
+# The Live Director does not touch preview.executeJavaScript or any other
+# sensitive door Hermes gates: all it needs are its own plugin-data folder
+# and a loopback WebSocket connection that the host policy already allows,
+# so the list stays empty.
+capabilities: []
+
+# -- config schema (visible in the Hermes Desktop Settings pane) ------------
+config_schema:
+  host:
+    type: str
+    default: "127.0.0.1"
+    label: "OBS WebSocket host"
+    description: "Where OBS runs. Only loopback is allowed unless 'Allow remote OBS' is on."
+  port:
+    type: int
+    default: 4455
+    label: "OBS WebSocket port"
+  password:
+    type: secret
+    env: OBS_WEBSOCKET_PASSWORD
+    label: "OBS WebSocket password"
+    description: "OBS → Tools → WebSocket Server Settings → Show Connect Info."
+  allow_remote:
+    type: bool
+    default: false
+    label: "Allow remote OBS"
+    description: "Permit a non-loopback host (e.g. a dedicated streaming PC on your LAN)."
+  require_human_confirm:
+    type: bool
+    default: true
+    label: "Human confirmation for go-live and stop stream"
+    description: "/live stream start and /live stream stop need the user to type /live confirm."
+  timeout_seconds:
+    type: float
+    default: 5
+    label: "Request timeout (seconds)"
+  dry_run_default:
+    type: bool
+    default: false
+    label: "Dry-run by default"
+    description: "If on, every mutating command is dry-run unless the caller sets dry_run: false."
+  active_profile:
+    type: str
+    default: "gaming"
+    label: "Active director profile"
+    description: "One of: gaming, podcast, sport.  Can be switched at runtime."

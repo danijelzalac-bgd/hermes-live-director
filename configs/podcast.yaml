@@ -1,0 +1,22 @@
+profile: podcast
+name: Podcast
+description: >-
+  Multi-camera podcast.  Scenes: Starting Soon, Host Only, Host and Guest,
+  Two Guests, Full Layout, Break, Outro.
+scene_order:
+  - Podcast Starting Soon
+  - Host Only
+  - Host and Guest
+  - Two Guests
+  - Full Layout
+  - Break
+  - Outro
+audio:
+  host_mic:      Mic/Aux
+  guest_mic:     Mic/Aux
+  music:         Desktop Audio
+  desktop_audio: Desktop Audio
+status_fields:
+  - active_scene
+  - recording
+  - host_muted
